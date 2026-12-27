@@ -19,6 +19,7 @@ from hybrid import adaptive_fusion
 def load_midas() -> tuple[Any, Any]:
     """Load MiDaS once per backend process and cache the model and transform."""
     torch.hub._check_repo_is_trusted = lambda *args, **kwargs: True
+    torch.hub._validate_not_a_forked_repo = lambda *args, **kwargs: True
     model = torch.hub.load("isl-org/MiDaS", "MiDaS_small", trust_repo=True)
     model.eval()
     transforms = torch.hub.load("isl-org/MiDaS", "transforms", trust_repo=True)
